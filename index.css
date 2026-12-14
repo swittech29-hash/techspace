@@ -1,0 +1,406 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 0.75rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes wave-hand {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(18deg); }
+  35% { transform: rotate(-8deg); }
+  55% { transform: rotate(18deg); }
+  75% { transform: rotate(-4deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.6; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes slide-up {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  0% { opacity: 0; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== UTILITY CLASSES ===== */
+.wave-emoji {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wave-hand 2.5s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255,255,255,0.05) 50%, 
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s ease-out forwards;
+}
+
+.animate-gradient-shift {
+  background-size: 300% 300%;
+  animation: gradient-shift 4s ease-in-out infinite;
+}
+
+/* ===== GLASSMORPHISM ===== */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== GRADIENT TEXT ===== */
+.gradient-text {
+  background: linear-gradient(135deg, #8B5CF6, #EC4899, #8B5CF6);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 4s ease-in-out infinite;
+}
+
+.gradient-text-blue {
+  background: linear-gradient(135deg, #3B82F6, #06B6D4, #3B82F6);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 4s ease-in-out infinite;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #F59E0B, #F97316, #F59E0B);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 4s ease-in-out infinite;
+}
+
+/* ===== PREMIUM BUTTONS ===== */
+.btn-premium {
+  @apply relative overflow-hidden transition-all duration-300;
+}
+
+.btn-premium::before {
+  content: '';
+  @apply absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0;
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.btn-premium:hover::before {
+  transform: translateX(100%);
+}
+
+.btn-premium:hover {
+  @apply transform -translate-y-0.5 shadow-lg;
+}
+
+/* ===== CARD STYLES ===== */
+.card-premium {
+  @apply rounded-2xl border border-border/50 bg-card/50 backdrop-blur-sm transition-all duration-300;
+}
+
+.card-premium:hover {
+  @apply border-purple-500/30 shadow-xl shadow-purple-500/5;
+  transform: translateY(-4px);
+}
+
+.card-gradient {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(236, 72, 153, 0.05));
+  @apply border border-purple-500/20 rounded-2xl;
+}
+
+/* ===== BANNER SLIDER ===== */
+.banner-container {
+  @apply relative w-full rounded-2xl overflow-hidden;
+}
+
+.banner-image {
+  @apply w-full h-full object-cover transition-transform duration-700;
+}
+
+.banner-overlay {
+  @apply absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent;
+}
+
+.banner-content {
+  @apply absolute inset-0 flex flex-col justify-between p-4 md:p-8;
+}
+
+.banner-badge {
+  @apply flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-sm border border-white/10;
+}
+
+.banner-title {
+  @apply text-lg md:text-2xl font-bold text-white drop-shadow-lg;
+}
+
+.banner-description {
+  @apply text-xs md:text-sm text-white/80 drop-shadow-md line-clamp-2 max-w-xl;
+}
+
+.banner-cta {
+  @apply inline-flex items-center gap-2 px-4 py-1.5 md:px-6 md:py-2.5 rounded-full bg-white text-black hover:bg-white/90 transition-all duration-300 text-xs md:text-sm font-semibold shadow-lg hover:shadow-xl hover:scale-105 active:scale-95;
+}
+
+.banner-progress {
+  @apply absolute bottom-0 left-0 h-1 bg-white/30 w-full;
+}
+
+.banner-progress-bar {
+  @apply h-full bg-white transition-all duration-100;
+}
+
+.banner-dots {
+  @apply absolute bottom-4 right-4 flex gap-1.5 z-10;
+}
+
+.banner-dot {
+  @apply h-1.5 rounded-full transition-all duration-300;
+}
+
+.banner-dot-active {
+  @apply w-6 bg-white;
+}
+
+.banner-dot-inactive {
+  @apply w-1.5 bg-white/40 hover:bg-white/60;
+}
+
+.banner-nav {
+  @apply absolute top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 backdrop-blur-sm hover:bg-black/70 transition-colors opacity-0 group-hover:opacity-100;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/30 rounded-full transition-colors;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/50;
+}
+
+/* ===== SELECTION ===== */
+::selection {
+  @apply bg-purple-500/30 text-foreground;
+}
+
+/* ===== LOADING SHIMMER ===== */
+.shimmer-loading {
+  background: linear-gradient(
+    90deg,
+    var(--muted) 25%,
+    var(--card) 50%,
+    var(--muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  @apply fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm;
+}
+
+.modal-content {
+  @apply w-full max-w-lg bg-card rounded-2xl border border-border shadow-2xl overflow-hidden animate-scale-in;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .banner-title {
+    @apply text-base;
+  }
+  .banner-description {
+    @apply text-xs line-clamp-1;
+  }
+  .banner-cta {
+    @apply text-xs px-3 py-1;
+  }
+}
+
+/* ===== DARK MODE OVERRIDES ===== */
+.dark .glass-card {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.dark .glass-card:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ===== STATUS COLORS ===== */
+.status-running {
+  @apply text-green-400;
+}
+
+.status-stopped {
+  @apply text-yellow-400;
+}
+
+.status-deleted {
+  @apply text-red-400;
+}
+
+.status-expired {
+  @apply text-red-400;
+}
+
+.status-pending {
+  @apply text-yellow-400;
+}
+
+/* ===== SOCIAL PLATFORM COLORS ===== */
+.social-youtube { @apply bg-red-600/20 text-red-500 border-red-500/30; }
+.social-twitter { @apply bg-blue-400/20 text-blue-400 border-blue-400/30; }
+.social-instagram { @apply bg-pink-500/20 text-pink-500 border-pink-500/30; }
+.social-facebook { @apply bg-blue-600/20 text-blue-600 border-blue-600/30; }
+.social-tiktok { @apply bg-gray-800/20 text-white border-gray-700/30; }
+.social-telegram { @apply bg-blue-500/20 text-blue-500 border-blue-500/30; }
+.social-whatsapp { @apply bg-green-500/20 text-green-500 border-green-500/30; }
+.social-linkedin { @apply bg-blue-500/20 text-blue-500 border-blue-500/30; }
+.social-discord { @apply bg-indigo-500/20 text-indigo-400 border-indigo-500/30; }
+.social-github { @apply bg-gray-700/20 text-gray-400 border-gray-700/30; }
+.social-spotify { @apply bg-green-500/20 text-green-500 border-green-500/30; }
+.social-twitch { @apply bg-purple-600/20 text-purple-400 border-purple-600/30; }
+.social-website { @apply bg-purple-500/20 text-purple-400 border-purple-500/30; }
